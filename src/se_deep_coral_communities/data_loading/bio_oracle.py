@@ -58,7 +58,8 @@ class BioOracleSource(ContextSource):
         )
         latest = (
             raw.dropna(subset=[self._VARIABLE])
-            .loc[lambda d: d["time"] == d["time"].max()]
+            .where(raw["time"] == raw["time"].max())
+            .dropna(how="all")
             .drop(columns=["time"])
         )
 
@@ -86,7 +87,7 @@ class BioOracleSource(ContextSource):
         )
         return pd.DataFrame(joined.drop(columns=["geometry", "index_right"]))
 
-    def _snap(self, value: float, origin: float, fn: Callable) -> float:
+    def _snap(self, value: float, origin: float, fn: Callable[[float], float]) -> float:
         return round(
             fn((value - origin) / self._GRID_STEP) * self._GRID_STEP + origin, 10
         )
