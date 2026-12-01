@@ -7,6 +7,7 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "geopandas",
+    "matplotlib-stubs>=0.3.11",
     "numpy",
     "pandas",
     "pydantic>=2",
